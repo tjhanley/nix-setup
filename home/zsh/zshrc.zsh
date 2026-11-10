@@ -185,7 +185,7 @@ fi
 
 # AI + cloud aliases
 if command -v claude >/dev/null 2>&1; then
-  alias cc='claude'
+  alias cc='ANTHROPIC_API_KEY=$DEVX_AI_GATEWAY_KEY claude --settings ~/ai-gateway-key-settings.json'
   alias ccw='claude --worktree'
 fi
 

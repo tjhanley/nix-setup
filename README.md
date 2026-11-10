@@ -86,6 +86,11 @@ Neovim is installed but unconfigured.
 Host-specific state stays out of the repo: git identity in `~/.gitconfig.local`
 (the existing `~/.gitconfig` keeps working), secrets in `~/.secrets`.
 
+The `cc` alias runs `claude` against the AI gateway: it sets `ANTHROPIC_API_KEY` from
+`DEVX_AI_GATEWAY_KEY` for that invocation only (so plain `claude` keeps using your
+login) and passes `--settings ~/ai-gateway-key-settings.json`. Export
+`DEVX_AI_GATEWAY_KEY` in `~/.secrets`; the settings file is host-local and not managed here.
+
 ## GitHub identity
 
 The zshrc exports `GH_TOKEN` per directory (git config `gh.user`, then the remote
