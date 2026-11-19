@@ -224,15 +224,15 @@ if [[ -f "$HOME/.secrets" ]]; then
   source "$HOME/.secrets"
 fi
 
-export AWS_PROFILE=225194532386_PowerUserAccess
 # Credentials do NOT belong in this file: it is rendered from this repo into
 # the nix store. Secrets live in ~/.secrets (outside the repo), sourced above.
 
-# AWS SSO login + export creds for Terraform
+# AWS SSO login + export creds for Terraform: awsl <profile> (default $AWS_PROFILE)
 awsl() {
-  aws login --profile "$AWS_PROFILE" && \
-  eval "$(aws configure export-credentials --profile "$AWS_PROFILE" --format env)" && \
-  print -P "%F{green}✓%f AWS creds exported for $AWS_PROFILE"
+  local profile="${1:-${AWS_PROFILE:?usage: awsl <profile>}}"
+  aws login --profile "$profile" && \
+  eval "$(aws configure export-credentials --profile "$profile" --format env)" && \
+  print -P "%F{green}✓%f AWS creds exported for $profile"
 }
 
 # In zellij: tint the pane and set title "[ssh@host]" while ssh runs, then undo.
