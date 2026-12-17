@@ -83,6 +83,11 @@ plugins, LazyVim bootstrap and nvim overrides, Dashlane `refresh-secrets`,
 caffeinate helpers, Homebrew, fonts, AI-tool configs (claude, pi, opencode).
 Neovim is installed but unconfigured.
 
+Docker is not managed by the flake (only `lazydocker` is in `home/packages.nix`). The
+host uses the Ubuntu apt packages `docker.io` (Docker 29.x) and `docker-compose-v2`
+(the `docker compose` plugin, v2.40.x); the `coder` user is in the `docker` group.
+Install with `sudo apt-get install docker.io docker-compose-v2`.
+
 Host-specific state stays out of the repo: git identity in `~/.gitconfig.local`
 (the existing `~/.gitconfig` keeps working), secrets in `~/.secrets`.
 
